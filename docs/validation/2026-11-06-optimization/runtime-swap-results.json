@@ -1,0 +1,10 @@
+{
+  "same_runtime_image": true,
+  "replaced_directory_inodes": true,
+  "python_template_css_updated": true,
+  "read_only_sources": true,
+  "staticfiles_regenerated": true,
+  "business_tables_and_sessions_unchanged": true,
+  "secret_unchanged": true,
+  "photo_files_unchanged": true
+}

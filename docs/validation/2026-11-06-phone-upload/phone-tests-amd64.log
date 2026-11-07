@@ -1,0 +1,11 @@
+Found 5 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/test-static/
+  mw_instance = middleware(adapted_handler)
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.130s
+
+OK
+Destroying test database for alias 'default'...

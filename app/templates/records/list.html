@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}{% if trash %}回收站{% else %}记录{% endif %} · 快递记录{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <h1>{% if trash %}回收站{% else %}快递记录{% endif %}</h1>
+  <div class="actions">
+    {% if is_developer %}{% if trash %}<a class="button button-secondary" href="{% url 'records:list' %}">返回记录</a>{% else %}<a class="button button-secondary" href="{% url 'records:export' %}{% if page_query %}?{{ page_query }}{% endif %}">导出</a><a class="quiet-link" href="?trash=1">回收站</a>{% endif %}{% endif %}
+    {% if not trash %}<a class="button" href="{% url 'records:create' %}"><span aria-hidden="true">＋</span> 新增记录</a>{% endif %}
+  </div>
+</div>
+<form method="get" class="filter-bar" aria-label="筛选记录">
+  {% if trash %}<input type="hidden" name="trash" value="1">{% endif %}
+  <div class="filter-search"><label for="id_q">搜索</label>{{ filter_form.q }}</div>
+  <div class="filter-owner"><label for="id_owner_name">登记人</label>{{ filter_form.owner_name }}</div>
+  <div><label for="id_direction">类型</label>{{ filter_form.direction }}</div>
+  <div><label for="id_scope">记录范围</label>{{ filter_form.scope }}</div>
+  <div class="date-filter"><label for="id_from_date">开始日期</label>{{ filter_form.from_date }}</div>
+  <div class="date-filter"><label for="id_to_date">结束日期</label>{{ filter_form.to_date }}</div>
+  <div class="filter-actions"><button class="button button-secondary" type="submit">筛选</button>
+  {% if page_query %}<a class="quiet-link" href="{% url 'records:list' %}{% if trash %}?trash=1{% endif %}">清除</a>{% endif %}</div>
+</form>
+{% if filter_form.errors %}<div class="form-errors" role="alert">{% for field in filter_form %}{{ field.errors }}{% endfor %}{{ filter_form.non_field_errors }}</div>{% endif %}
+<div class="table-shell" role="region" aria-label="记录列表" tabindex="0">
+  <table class="records-table">
+    <thead><tr><th>登记时间</th><th>单号后四位 / 快递公司</th><th>备注</th><th>照片</th><th>登记人</th></tr></thead>
+    <tbody>
+    {% for item in page_obj %}
+      <tr class="record-row">
+        <td class="cell-date"><span class="direction {% if item.direction == 'out' %}out{% endif %}">{{ item.get_direction_display }}</span><time aria-label="登记时间" datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:'Y-m-d H:i' }}</time></td>
+        <td class="cell-tracking"><a class="record-link" href="{% url 'records:detail' item.pk %}" aria-label="查看{{ item.get_direction_display }}记录，尾号 {{ item.tracking_no }}，{{ item.carrier }}，登记于 {{ item.created_at|date:'Y-m-d H:i' }}">{{ item.tracking_no }}</a><span class="cell-carrier subvalue">{{ item.carrier }}</span></td>
+        <td class="cell-preview"><span class="note-summary">{{ item.note|default:'暂无备注'|truncatechars:64 }}</span></td>
+        <td class="cell-photos">
+          {% for group in item.list_photo_groups %}{% if group.photos %}
+          <div class="list-photo-group" data-photo-gallery>
+            <span class="photo-group-label">{{ group.title }} · {{ group.photos|length }}</span>
+            <div class="list-thumbnails">{% for photo in group.photos %}<a href="{% url 'records:photo' photo.pk %}" class="photo-preview-link" data-photo-preview data-caption="尾号 {{ item.tracking_no }} · {{ group.title }} {{ forloop.counter }}/{{ group.photos|length }}" target="_blank" rel="noopener" aria-label="预览{{ group.title }} {{ forloop.counter }}/{{ group.photos|length }}，尾号 {{ item.tracking_no }}"><img src="{% url 'records:photo' photo.pk %}?size=thumb" alt="{{ group.title }} {{ forloop.counter }}" width="48" height="48" loading="lazy" decoding="async"></a>{% endfor %}</div>
+          </div>
+          {% endif %}{% endfor %}
+          {% if trash %}<span class="no-photos">已删除记录不显示照片</span>{% elif not item.list_photos %}<span class="no-photos">未添加照片</span>{% endif %}
+        </td>
+        <td class="cell-owner">{{ item.owner }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="empty-state">{% if trash %}回收站为空{% elif page_query %}没有找到符合条件的记录{% else %}还没有快递记录{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include 'includes/pagination.html' %}
+{% if not trash %}{% include 'includes/photo_preview.html' %}{% endif %}
+{% endblock %}

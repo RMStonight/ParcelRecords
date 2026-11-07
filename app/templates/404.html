@@ -1,0 +1,1 @@
+{% extends 'error.html' %}{% block title %}未找到 · 快递记录{% endblock %}{% block content %}<section class="error-page"><h1>未找到</h1><p>记录不存在或已被删除。</p><a class="button button-secondary" href="{% url 'records:list' %}">返回记录</a></section>{% endblock %}

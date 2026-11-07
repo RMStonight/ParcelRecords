@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "browser": "156.0.8078.80",
+  "outcomes": [
+    "developer login and administrator creation",
+    "administrator forced password change, ordinary account creation and own record",
+    "ordinary login, forced password change, five image formats in two groups and protected photos",
+    "name-only filters, registration time and compact list; private photo preview, navigation, Escape and mobile close",
+    "responsive lists, search and ordinary cross-owner edit rejection",
+    "two browser edit pages return 409; invalid upload preserves fields and explains re-selection",
+    "administrator cannot edit another record; password reset revokes another browser session",
+    "JavaScript disabled: login, password change, upload, edit, cancel deletion, delete, restore and logout"
+  ],
+  "problems": [],
+  "real_mobile_device": false,
+  "zoom_method": "CSS zoom:2, not native browser zoom"
+}

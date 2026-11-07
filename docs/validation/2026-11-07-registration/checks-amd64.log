@@ -1,0 +1,396 @@
+$ python app/manage.py check
+System check identified no issues (0 silenced).
+$ python app/manage.py makemigrations --check --dry-run
+No changes detected
+$ python app/manage.py test records --verbosity 1
+Found 74 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+../usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+Request Entity Too Large: /records/new/
+......../usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+Bad Request: /records/new/
+.../usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+Not Found: /photos/db4b92cd-c85b-47b5-9df6-9c5635feebaa/
+Not Found: /photos/b23857df-9d11-490f-b4e8-f00513873d68/
+..Forbidden (Permission denied): /export.csv
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 314, in export_csv
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 95, in parcel_list
+    form, qs, trash = _filtered(request)
+                      ^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 66, in _filtered
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Bad Request: /
+......../usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+Too Many Requests: /login/
+..Too Many Requests: /login/
+.Request Entity Too Large: /records/new/
+....Forbidden (Permission denied): /users/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 236, in users
+    _manager(request.user)
+  File "/workspace/app/records/views.py", line 52, in _manager
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+../usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+................./usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+Forbidden (Permission denied): /records/03d84108-3bdd-4624-8cad-5223a60d5c8f/edit/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 161, in parcel_edit
+    return _parcel_form(request, get_object_or_404(Parcel.objects.active(), pk=pk))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 128, in _parcel_form
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /records/03d84108-3bdd-4624-8cad-5223a60d5c8f/edit/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 161, in parcel_edit
+    return _parcel_form(request, get_object_or_404(Parcel.objects.active(), pk=pk))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 128, in _parcel_form
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+...Forbidden (CSRF cookie not set.): /records/new/
+Method Not Allowed (GET): /logout/
+Forbidden (CSRF cookie not set.): /logout/
+.Conflict: /records/5bafd1f0-2005-4ff2-980b-d5cc0e46ecda/delete/
+Forbidden (Permission denied): /records/5bafd1f0-2005-4ff2-980b-d5cc0e46ecda/delete/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 167, in parcel_delete
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+.Forbidden (Permission denied): /records/7e435634-cd64-494a-864a-ac28ab2d7dcd/delete/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 167, in parcel_delete
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Method Not Allowed (GET): /records/7e435634-cd64-494a-864a-ac28ab2d7dcd/delete/
+Not Found: /records/7e435634-cd64-494a-864a-ac28ab2d7dcd/
+Forbidden (Permission denied): /
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 95, in parcel_list
+    form, qs, trash = _filtered(request)
+                      ^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 66, in _filtered
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+...Conflict: /records/ba5bf639-61c9-419b-8eb9-5c5608807a75/edit/
+..Bad Request: /records/new/
+./usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+Bad Request: /users/new/
+Forbidden (Permission denied): /users/3/reset-password/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 284, in user_reset
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /users/4/reset-password/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 284, in user_reset
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /users/1/edit/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 262, in user_edit
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+.Bad Request: /records/579ee513-74ef-428d-a68d-6c904de0daa2/edit/
+..Forbidden (Permission denied): /users/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 236, in users
+    _manager(request.user)
+  File "/workspace/app/records/views.py", line 52, in _manager
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /users/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 246, in user_create
+    _manager(request.user)
+  File "/workspace/app/records/views.py", line 52, in _manager
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /audit/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 300, in audit
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Forbidden (Permission denied): /export.csv
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/views.py", line 314, in export_csv
+    _developer(request.user)
+  File "/workspace/app/records/views.py", line 47, in _developer
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+./usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/parcel-checks-z34vzmvn/static/
+  mw_instance = middleware(adapted_handler)
+Not Found: /photos/59de3c99-08f8-421f-b85c-1d723dab5642/
+Not Found: /photos/59de3c99-08f8-421f-b85c-1d723dab5642/
+Not Found: /photos/59de3c99-08f8-421f-b85c-1d723dab5642/
+...Bad Request: /
+Bad Request: /
+.Request Entity Too Large: /records/new/
+.Request Entity Too Large: /records/new/
+.....
+----------------------------------------------------------------------
+Ran 74 tests in 1.628s
+
+OK
+Destroying test database for alias 'default'...
+$ python scripts/test_migration.py
+PASS v1-to-current upgrade: duplicate suffixes, original fields, registration/legacy timestamps, owner/version and photos preserved; latest edit recovered from edit audits only.
+$ python scripts/test_runtime.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.729s
+
+OK
+$ python scripts/test_backup.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.098s
+
+OK
+$ python scripts/verify_integration.py
+{
+  "migrations": "actual app migrations completed",
+  "database": "file-backed SQLite",
+  "journal_mode": "wal",
+  "thread_connections": "independent Django connections",
+  "concurrent_outcomes": [
+    {
+      "result": "conflict",
+      "label": "thread-A"
+    },
+    {
+      "result": "saved",
+      "version": 2,
+      "label": "thread-B"
+    }
+  ],
+  "final_version": 2,
+  "parcel_audit_rows": {
+    "create": 1,
+    "update": 1
+  },
+  "backup_restore": {
+    "status": "restored",
+    "sessions_invalidated": true,
+    "files": 6
+  },
+  "restored_integrity": "ok",
+  "foreign_key_violations": 0,
+  "restored_photo_rows": 2,
+  "restored_photo_files_verified": 4,
+  "source_sessions": 1,
+  "restored_sessions": 0,
+  "persisted_secret_preserved": true,
+  "bugs_found": []
+}
+$ python -m pip check
+No broken requirements found.

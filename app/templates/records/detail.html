@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ parcel.tracking_no }} · 快递记录{% endblock %}
+{% block content %}
+<div class="detail-layout">
+  <a class="back-link" href="{% url 'records:list' %}{% if parcel.deleted_at %}?trash=1{% endif %}">← 返回记录</a>
+  <div class="page-heading"><h1>尾号 {{ parcel.tracking_no }}</h1><div class="actions">{% if can_edit %}<a class="button" href="{% url 'records:edit' parcel.pk %}">编辑</a>{% endif %}
+  {% if is_developer %}{% if parcel.deleted_at %}<form method="post" action="{% url 'records:restore' parcel.pk %}">{% csrf_token %}<input type="hidden" name="version" value="{{ parcel.version }}"><button class="button" type="submit">恢复记录</button></form>{% else %}<form method="post" action="{% url 'records:delete' parcel.pk %}">{% csrf_token %}<input type="hidden" name="version" value="{{ parcel.version }}"><button class="button button-danger" type="submit">删除</button></form>{% endif %}{% endif %}</div></div>
+  {% if parcel.deleted_at %}<p class="message">已删除 · {{ parcel.deleted_at|date:'Y-m-d H:i' }}</p>{% endif %}
+  <section class="panel detail-panel" aria-label="记录详情">
+    <dl class="detail-grid">
+      <div><dt>类型</dt><dd>{{ parcel.get_direction_display }}</dd></div>
+      <div><dt>登记时间</dt><dd><time datetime="{{ parcel.created_at|date:'c' }}">{{ parcel.created_at|date:'Y-m-d H:i:s' }}</time></dd></div>
+      <div><dt>快递公司</dt><dd>{{ parcel.carrier }}</dd></div>
+      {% if parcel.edited_at %}<div><dt>最新编辑时间</dt><dd><time datetime="{{ parcel.edited_at|date:'c' }}">{{ parcel.edited_at|date:'Y-m-d H:i:s' }}</time></dd></div>{% endif %}
+      {% if parcel.note %}<div class="full-width"><dt>备注</dt><dd class="note">{{ parcel.note|linebreaksbr }}</dd></div>{% endif %}
+    </dl>
+    {% for group in photo_groups %}{% if group.photos %}<section class="photo-section" aria-labelledby="{{ group.kind }}-title"><h2 id="{{ group.kind }}-title">{{ group.title }}</h2><div class="photo-grid detail-photos">{% for photo in group.photos %}<a href="{% url 'records:photo' photo.pk %}" target="_blank" rel="noopener" aria-label="打开{{ group.title }} {{ forloop.counter }}"><img src="{% url 'records:photo' photo.pk %}?size=thumb" alt="{{ photo.original_name }}" loading="lazy"></a>{% endfor %}</div></section>{% endif %}{% endfor %}
+    <p class="record-meta">登记人：{{ parcel.owner }}</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}确认删除 · 快递记录{% endblock %}
+{% block content %}
+<section class="account-form-layout">
+  <div class="page-heading"><h1>确认删除</h1></div>
+  <form method="post" class="panel">
+    {% csrf_token %}
+    <input type="hidden" name="version" value="{{ version }}">
+    <input type="hidden" name="confirm" value="yes">
+    <p class="record-link">{{ parcel.tracking_no }}</p>
+    <p>删除这条记录？可在回收站恢复。</p>
+    <div class="form-actions"><button class="button button-danger" type="submit">确认删除</button><a class="button button-secondary" href="{% url 'records:detail' parcel.pk %}">取消</a></div>
+  </form>
+</section>
+{% endblock %}

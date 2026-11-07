@@ -1,0 +1,13 @@
+{
+  "image_id": "sha256:f7ca42796ff92e5981216c8d3aa04128347deee2e045fccd496819ed2f71528f",
+  "health": "healthy",
+  "started_at_utc": "2026-11-07T04:41:49.875353617Z",
+  "healthz": 200,
+  "login": 200,
+  "migration_0003": "applied",
+  "database_integrity": "ok",
+  "versioned_assets_match": true,
+  "manual_time_input": "removed",
+  "historical_metadata_unchanged": true,
+  "backup_archive": "parcel-20261107T044108Z-0ef0523d.tar.gz"
+}

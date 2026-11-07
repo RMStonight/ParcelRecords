@@ -1,0 +1,1 @@
+{% extends 'error.html' %}{% block title %}无权访问 · 快递记录{% endblock %}{% block content %}<section class="error-page"><h1>无权访问</h1><p>当前账号没有此操作权限。</p><a class="button button-secondary" href="{% url 'records:list' %}">返回记录</a></section>{% endblock %}

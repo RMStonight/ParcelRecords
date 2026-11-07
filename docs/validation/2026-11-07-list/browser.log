@@ -1,0 +1,8 @@
+PASS developer login and administrator creation
+PASS administrator forced password change, ordinary account creation and own record
+PASS ordinary login, forced password change, five image formats in two groups and protected photos
+PASS name and username filters; inline notes; private photo preview, navigation, Escape and mobile close
+PASS responsive lists, search and ordinary cross-owner edit rejection
+PASS two browser edit pages return 409; invalid upload preserves fields and explains re-selection
+PASS administrator cannot edit another record; password reset revokes another browser session
+PASS JavaScript disabled: login, password change, upload, edit, cancel deletion, delete, restore and logout

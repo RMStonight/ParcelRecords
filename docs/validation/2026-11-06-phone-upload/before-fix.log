@@ -1,0 +1,103 @@
+Found 5 test(s).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, contenttypes, records, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying records.0001_initial... OK
+  Applying records.0002_simplify_parcels_and_classify_photos... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_mpf_jpeg_uploads_through_both_photo_fields (records.tests.test_phone_uploads.PhoneUploadRequestTests.test_mpf_jpeg_uploads_through_both_photo_fields) ... /usr/local/lib/python3.12/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /tmp/test-static/
+  mw_instance = middleware(adapted_handler)
+Bad Request: /records/new/
+FAIL
+test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data (records.tests.test_phone_uploads.PhoneDecodeTests.test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data) ... 
+  test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data (records.tests.test_phone_uploads.PhoneDecodeTests.test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data) (name='IMG_0001.JPG') ... ERROR
+  test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data (records.tests.test_phone_uploads.PhoneDecodeTests.test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data) (name='IMG_0001.HEIC') ... ERROR
+test_mpo_still_enforces_byte_and_primary_pixel_limits (records.tests.test_phone_uploads.PhoneDecodeTests.test_mpo_still_enforces_byte_and_primary_pixel_limits) ... FAIL
+test_other_multiframe_formats_remain_rejected (records.tests.test_phone_uploads.PhoneDecodeTests.test_other_multiframe_formats_remain_rejected) ... ok
+test_unsupported_format_error_names_the_detected_format (records.tests.test_phone_uploads.PhoneDecodeTests.test_unsupported_format_error_names_the_detected_format) ... FAIL
+
+======================================================================
+ERROR: test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data (records.tests.test_phone_uploads.PhoneDecodeTests.test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data) (name='IMG_0001.JPG')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/app/records/tests/test_phone_uploads.py", line 38, in test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data
+    result = services._prepare_photo(upload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/services.py", line 92, in _prepare_photo
+    raise ValidationError(f"请上传 {PHOTO_FORMAT_LABEL} 照片。")
+django.core.exceptions.ValidationError: ['请上传 JPEG、PNG、WebP、HEIC/HEIF、AVIF、BMP、TIFF 或静态 GIF 照片。']
+
+======================================================================
+ERROR: test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data (records.tests.test_phone_uploads.PhoneDecodeTests.test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data) (name='IMG_0001.HEIC')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/app/records/tests/test_phone_uploads.py", line 38, in test_mpf_jpeg_keeps_oriented_primary_and_strips_auxiliary_data
+    result = services._prepare_photo(upload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/app/records/services.py", line 92, in _prepare_photo
+    raise ValidationError(f"请上传 {PHOTO_FORMAT_LABEL} 照片。")
+django.core.exceptions.ValidationError: ['请上传 JPEG、PNG、WebP、HEIC/HEIF、AVIF、BMP、TIFF 或静态 GIF 照片。']
+
+======================================================================
+FAIL: test_mpf_jpeg_uploads_through_both_photo_fields (records.tests.test_phone_uploads.PhoneUploadRequestTests.test_mpf_jpeg_uploads_through_both_photo_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/app/records/tests/test_phone_uploads.py", line 81, in test_mpf_jpeg_uploads_through_both_photo_fields
+    self.assertEqual(response.status_code, 302)
+AssertionError: 400 != 302
+
+======================================================================
+FAIL: test_mpo_still_enforces_byte_and_primary_pixel_limits (records.tests.test_phone_uploads.PhoneDecodeTests.test_mpo_still_enforces_byte_and_primary_pixel_limits)
+----------------------------------------------------------------------
+django.core.exceptions.ValidationError: ['请上传 JPEG、PNG、WebP、HEIC/HEIF、AVIF、BMP、TIFF 或静态 GIF 照片。']
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/app/records/tests/test_phone_uploads.py", line 50, in test_mpo_still_enforces_byte_and_primary_pixel_limits
+    with patch('records.services.MAX_PHOTO_PIXELS', 100), self.assertRaisesMessage(ValidationError, '2000 万像素'):
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+AssertionError: '2000 万像素' not found in "['请上传 JPEG、PNG、WebP、HEIC/HEIF、AVIF、BMP、TIFF 或静态 GIF 照片。']"
+
+======================================================================
+FAIL: test_unsupported_format_error_names_the_detected_format (records.tests.test_phone_uploads.PhoneDecodeTests.test_unsupported_format_error_names_the_detected_format)
+----------------------------------------------------------------------
+django.core.exceptions.ValidationError: ['请上传 JPEG、PNG、WebP、HEIC/HEIF、AVIF、BMP、TIFF 或静态 GIF 照片。']
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/app/records/tests/test_phone_uploads.py", line 66, in test_unsupported_format_error_names_the_detected_format
+    with self.assertRaisesMessage(ValidationError, '识别为 PPM'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+AssertionError: '识别为 PPM' not found in "['请上传 JPEG、PNG、WebP、HEIC/HEIF、AVIF、BMP、TIFF 或静态 GIF 照片。']"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.057s
+
+FAILED (failures=3, errors=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

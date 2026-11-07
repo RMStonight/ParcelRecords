@@ -1,0 +1,6 @@
+# Update in an isolated environment, run tests, then regenerate exact requirements.txt.
+Django>=5.2.19,<5.3
+gunicorn>=26.2,<27
+whitenoise>=6.12,<7
+Pillow>=13,<14
+pillow-heif>=1.8.1,<2

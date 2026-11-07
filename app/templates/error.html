@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ error_status|default:'错误' }} · 快递记录{% endblock %}
+{% block content %}<section class="error-page"><h1>{{ error_status|default:'请求未完成' }}</h1><p>{{ error_message|default:'请稍后重试。' }}</p><a class="button button-secondary" href="{% url 'records:list' %}">返回记录</a></section>{% endblock %}

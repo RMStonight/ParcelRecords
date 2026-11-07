@@ -1,0 +1,66 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 553B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.88kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:4840d514c583a4d3d8cad3940e68dee6f0f6f3635c12fcd0a3d74c21a5b93a54
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 345B done
+#4 DONE 0.0s
+
+#5 [python-base 1/1] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583a4d3d8cad3940e68dee6f0f6f3635c12fcd0a3d74c21a5b93a54
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.22kB done
+#6 DONE 0.0s
+
+#7 [stage-2 1/8] WORKDIR /opt/parcel/app
+#7 CACHED
+
+#8 [stage-2 2/8] COPY requirements.txt /opt/parcel/requirements.txt
+#8 CACHED
+
+#9 [stage-2 3/8] RUN pip install --no-cache-dir -r /opt/parcel/requirements.txt     && groupadd --gid 10001 parcel     && useradd --uid 10001 --gid parcel --no-create-home parcel
+#9 CACHED
+
+#10 [sqlite-build 2/3] COPY scripts/build_sqlite.py /tmp/build_sqlite.py
+#10 CACHED
+
+#11 [sqlite-build 3/3] RUN python /tmp/build_sqlite.py
+#11 CACHED
+
+#12 [sqlite-build 1/3] RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [stage-2 4/8] COPY --from=sqlite-build /opt/sqlite/libsqlite3.so.0 /usr/local/lib/libsqlite3.so.0
+#13 CACHED
+
+#14 [stage-2 5/8] RUN ldconfig && python -c "import sqlite3; assert sqlite3.sqlite_version == '3.54.1', sqlite3.sqlite_version"
+#14 DONE 0.2s
+
+#15 [stage-2 6/8] COPY app /opt/parcel/app
+#15 DONE 0.1s
+
+#16 [stage-2 7/8] COPY scripts /opt/parcel/scripts
+#16 DONE 0.0s
+
+#17 [stage-2 8/8] RUN APP_DATA_DIR=/tmp/parcel-build-data APP_PHOTO_DIR=/tmp/parcel-build-photos     python manage.py collectstatic --noinput     && rm -rf /tmp/parcel-build-data /tmp/parcel-build-photos     && mkdir -p /data /photos /backups     && chown parcel:parcel /data /photos /backups
+#17 0.529 
+#17 0.529 2 static files copied to '/opt/parcel/app/staticfiles', 2 post-processed.
+#17 DONE 0.6s
+
+#18 exporting to image
+#18 exporting layers 0.0s done
+#18 writing image sha256:efc1cd7088f6a069baad271fa1d2cd2c0d050c7d4b0b2169e140ee604b8cbed9 done
+#18 naming to docker.io/library/parcel-records:verified-arm64 done
+#18 DONE 0.1s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ parcel-records:verified-arm64  Built

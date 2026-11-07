@@ -1,0 +1,60 @@
+# 本机配置与密钥；配置示例必须随源码同步。
+.env
+.env.*
+!.env.example
+secret_key
+*.key
+*.pem
+
+# 现场数据库、私有照片和备份（默认均位于 var/）。
+var/
+/data/
+/photos/
+/media/
+/backups/
+*.sqlite3*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Python 环境、缓存与测试输出。
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+
+# 收集后的静态资源、临时依赖和构建／交付产物。
+app/staticfiles/
+node_modules/
+build/
+dist/
+artifacts/
+/SHA256SUMS.json
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# 运行日志；已归档的验证证据需要保留。
+*.log
+!docs/validation/**/*.log
+
+# 操作系统、编辑器和本机工具状态。
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+.codex/
+*.swp
+*.swo
+*~

@@ -1,0 +1,6 @@
+# The fixed runtime needs only locked dependencies and the SQLite build helper.
+*
+!Dockerfile
+!requirements.txt
+!scripts/
+!scripts/build_sqlite.py

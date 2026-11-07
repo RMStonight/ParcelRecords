@@ -1,0 +1,31 @@
+{% load record_assets %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}快递记录{% endblock %}</title>
+  <link rel="stylesheet" href="{% versioned_static 'records/app.css' %}">
+  <script src="{% versioned_static 'records/app.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'records:list' %}"><span class="brand-symbol" aria-hidden="true">↗</span>快递记录</a>
+      {% if request.user.is_authenticated %}
+        {% if not request.user.must_change_password %}
+        <nav aria-label="主导航">
+          <a href="{% url 'records:list' %}" {% if request.resolver_match.url_name == 'list' %}aria-current="page"{% endif %}>记录</a>
+          {% if request.user.role == 'developer' or request.user.role == 'admin' %}<a href="{% url 'records:users' %}" {% if request.resolver_match.url_name == 'users' %}aria-current="page"{% endif %}>用户</a>{% endif %}
+          {% if request.user.role == 'developer' %}<a href="{% url 'records:audit' %}" {% if request.resolver_match.url_name == 'audit' %}aria-current="page"{% endif %}>操作日志</a>{% endif %}
+        </nav>
+        {% endif %}
+        <div class="account-nav"><a href="{% url 'password_change' %}" aria-label="{{ request.user }}，修改密码">{{ request.user }}</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button" type="submit">退出</button></form></div>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main" class="main-wrap" tabindex="-1">
+    {% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

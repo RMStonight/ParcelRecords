@@ -1,0 +1,6 @@
+ Container parcel-acceptance-app-1  Stopping
+ Container parcel-acceptance-app-1  Stopped
+ Container parcel-acceptance-app-1  Removing
+ Container parcel-acceptance-app-1  Removed
+ Network parcel-acceptance_default  Removing
+ Network parcel-acceptance_default  Removed

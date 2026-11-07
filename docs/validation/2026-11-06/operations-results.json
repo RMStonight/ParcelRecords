@@ -1,0 +1,19 @@
+{
+  "restart_unchanged": true,
+  "rebuild_unchanged": true,
+  "photo_directory_migration_unchanged": true,
+  "restored_business_tables_match": true,
+  "restored_photo_files_match": 30,
+  "secret_preserved": true,
+  "source_session_count": 8,
+  "restored_session_count": 0,
+  "counts": {
+    "records_user": 9,
+    "records_parcel": 11,
+    "records_photo": 15,
+    "records_auditlog": 47
+  },
+  "nonempty_destination_rejected": true,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0
+}
