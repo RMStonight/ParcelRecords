@@ -38,13 +38,12 @@ document.querySelectorAll('[data-upload-preview]').forEach((preview) => {
   });
 });
 
-// Native links remain usable without JavaScript or dialog support.
+// Leave the native preview available in browsers without dialog support.
 const photoDialog = document.querySelector('[data-photo-dialog]');
 if (photoDialog && typeof photoDialog.showModal === 'function') {
   const title = photoDialog.querySelector('#photo-dialog-title');
   const stage = photoDialog.querySelector('[data-photo-image]');
   const status = photoDialog.querySelector('[data-photo-status]');
-  const original = photoDialog.querySelector('[data-photo-original]');
   const previous = photoDialog.querySelector('[data-photo-previous]');
   const next = photoDialog.querySelector('[data-photo-next]');
   let gallery = [];
@@ -54,7 +53,6 @@ if (photoDialog && typeof photoDialog.showModal === 'function') {
   function showPhoto() {
     const link = gallery[index];
     title.textContent = link.dataset.caption;
-    original.href = link.href;
     previous.disabled = index === 0;
     next.disabled = index === gallery.length - 1;
     status.textContent = '正在加载照片…';
@@ -66,22 +64,22 @@ if (photoDialog && typeof photoDialog.showModal === 'function') {
     img.addEventListener('error', () => {
       if (stage.firstChild === img) {
         img.hidden = true;
-        status.textContent = '照片无法加载，可能已移除或登录已失效。可在新窗口打开后检查。';
+        status.textContent = '照片无法加载，请关闭预览后重试。';
       }
     });
     stage.replaceChildren(img);
-    img.src = link.href;
+    img.src = link.dataset.photoSrc;
   }
 
   document.querySelectorAll('[data-photo-preview]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
       trigger = link;
       gallery = Array.from(link.closest('[data-photo-gallery]').querySelectorAll('[data-photo-preview]'));
       index = gallery.indexOf(link);
       showPhoto();
       photoDialog.showModal();
+      event.preventDefault();
       document.body.classList.add('photo-preview-open');
     });
   });
@@ -99,7 +97,6 @@ if (photoDialog && typeof photoDialog.showModal === 'function') {
   });
   photoDialog.addEventListener('close', () => {
     stage.replaceChildren();
-    original.removeAttribute('href');
     document.body.classList.remove('photo-preview-open');
     if (trigger) trigger.focus({preventScroll: true});
     gallery = [];

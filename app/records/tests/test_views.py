@@ -139,6 +139,27 @@ class HttpBoundaryTests(TestCase):
         self.client.force_login(self.dev)
         self.assertEqual(self.client.get(url).status_code, 404)
 
+    def test_photo_preview_page_obeys_session_and_soft_delete_rules(self):
+        saved = services.save_parcel(actor=self.owner, parcel=self.parcel, expected_version=1, data={},
+                                     uploads=[photo_upload('one.png'), photo_upload('two.png')])
+        removed, retained = saved.photos.order_by('original_name')
+        preview = reverse('records:photo_preview', args=[removed.pk])
+        image_url = reverse('records:photo', args=[removed.pk])
+        self.assertRedirects(self.client.get(preview), f'/login/?next={preview}', fetch_redirect_response=False)
+        self.client.force_login(self.other)
+        page = self.client.get(preview)
+        self.assertContains(page, f'src="{image_url}"')
+        self.assertIn('no-store', page['Cache-Control'])
+        User.objects.filter(pk=self.other.pk).update(must_change_password=True)
+        self.assertRedirects(self.client.get(preview), reverse('password_change'), fetch_redirect_response=False)
+
+        self.client.force_login(self.dev)
+        saved = services.save_parcel(actor=self.owner, parcel=saved, expected_version=saved.version,
+                                     data={}, remove_photo_ids=[removed.pk])
+        self.assertEqual(self.client.get(preview).status_code, 404)
+        services.delete_parcel(actor=self.dev, parcel=saved, expected_version=saved.version)
+        self.assertEqual(self.client.get(reverse('records:photo_preview', args=[retained.pk])).status_code, 404)
+
     def test_invalid_second_upload_rolls_back_record(self):
         self.client.force_login(self.owner)
         response = self.client.post(reverse('records:create'), self.post_data(parcel_uploads=[photo_upload(), SimpleUploadedFile('bad.jpg', b'not an image', content_type='image/jpeg')]))

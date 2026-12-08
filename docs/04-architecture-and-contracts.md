@@ -107,6 +107,7 @@ UUID 主键；所属 Parcel 外键；kind 为 waybill/parcel，旧照片默认 p
 | POST | `/records/{uuid}/delete/` | 显示确认页；确认后放入回收站 | developer；原 `version`；最终提交 `confirm=yes` |
 | POST | `/records/{uuid}/restore/` | 恢复 | developer；`version`；同尾号可共存 |
 | GET | `/photos/{uuid}/` | 图片 | 登录、照片及记录可见；`size=thumb` 可取缩略图 |
+| GET | `/photos/{uuid}/preview/` | HTML 看图页，带返回入口 | 与图片共用可见性检查 |
 | GET | `/users/` | 用户列表 | admin 看普通用户；developer 管理账号 |
 | GET / POST | `/users/new/` | 新建用户 | admin 仅 user；developer 可 admin/user |
 | GET / POST | `/users/{id}/reset-password/` | 重置密码 | admin 仅目标 user；developer 管理非自身账号 |

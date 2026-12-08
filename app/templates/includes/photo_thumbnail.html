@@ -1,0 +1,14 @@
+{% url 'records:photo' photo.pk as image_url %}
+<a id="photo-{{ photo.pk }}"
+   {% if editing %}
+   href="#preview-{{ photo.pk }}"
+   {% else %}
+   href="{% url 'records:photo_preview' photo.pk %}{% if from_list %}{% querystring from_list='1' %}{% endif %}"
+   {% endif %}
+   {% if from_list %}class="photo-preview-link"{% endif %}
+   data-photo-preview data-photo-src="{{ image_url }}"
+   data-caption="尾号 {{ parcel.tracking_no }} · {{ group.title }} {{ forloop.counter }}/{{ group.photos|length }}"
+   aria-label="预览{{ group.title }} {{ forloop.counter }}/{{ group.photos|length }}，尾号 {{ parcel.tracking_no }}">
+  <img src="{{ image_url }}?size=thumb" loading="lazy" decoding="async"
+       {% if from_list %}alt="{{ group.title }} {{ forloop.counter }}" width="48" height="48"{% else %}alt="{{ photo.original_name }}"{% endif %}>
+</a>

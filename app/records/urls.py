@@ -10,6 +10,7 @@ urlpatterns = [
     path('records/<uuid:pk>/delete/', views.parcel_delete, name='delete'),
     path('records/<uuid:pk>/restore/', views.parcel_restore, name='restore'),
     path('photos/<uuid:pk>/', views.photo, name='photo'),
+    path('photos/<uuid:pk>/preview/', views.photo_preview, name='photo_preview'),
     path('users/', views.users, name='users'),
     path('users/new/', views.user_create, name='user_create'),
     path('users/<int:pk>/edit/', views.user_edit, name='user_edit'),

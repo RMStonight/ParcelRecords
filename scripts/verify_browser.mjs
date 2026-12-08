@@ -93,6 +93,18 @@ async function layout(p, name, width) {
     assert(sizes.every(size => size.height === 36 && size.padding === '4px 8px'), 'Compact mobile date controls');
   }
 }
+async function checkPreviewPage(p, thumbnail, returnLabel) {
+  const returnURL = new URL(p.url());
+  returnURL.hash = await thumbnail.getAttribute('id');
+  const imageURL = await thumbnail.getAttribute('data-photo-src');
+  await thumbnail.click();
+  const back = p.getByRole('link', { name: returnLabel, exact: true });
+  await back.waitFor();
+  await p.waitForFunction(() => document.querySelector('.photo-dialog-image img')?.naturalWidth > 0);
+  assert.equal(await p.locator('.photo-dialog-image img').getAttribute('src'), imageURL);
+  await back.click();
+  await p.waitForURL(returnURL.href);
+}
 try {
   await login(page, credentials.developer);
   await page.waitForURL(origin.origin + '/');
@@ -118,7 +130,7 @@ try {
   const record = await createRecord(page, recordSuffix, ['orientation.jpg', 'transparent.png', 'sample.webp'], ['sample.heic', 'sample.avif']);
   const registeredTime = await page.locator('.detail-grid time').first().getAttribute('datetime');
   assert.equal(await page.getByText('最新编辑时间', {exact: true}).count(), 0);
-  const photoLinks = await page.locator('.detail-photos a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  const photoLinks = await page.locator('.detail-photos a').evaluateAll(links => links.map(a => a.dataset.photoSrc));
   assert.equal(photoLinks.length, 5);
   for (const link of photoLinks) {
     const r = await context.request.get(link);
@@ -165,6 +177,7 @@ try {
   await previewLink.click();
   const dialog = page.locator('[data-photo-dialog]');
   await dialog.waitFor({ state: 'visible' });
+  assert.equal(await dialog.getByRole('link').count(), 0);
   await page.waitForFunction(() => document.querySelector('[data-photo-image] img')?.naturalWidth > 0);
   assert.equal(fullImageRequests.length, 1);
   const firstPhoto = await dialog.locator('img').getAttribute('src');
@@ -204,6 +217,14 @@ try {
   const stale = await context.newPage();
   await stale.goto(record + 'edit/');
   await page.locator('[name=note]').fill('先保存的版本');
+  const editPhoto = page.locator('[data-photo-preview]').first();
+  const editPhotoURL = await editPhoto.getAttribute('data-photo-src');
+  await page.route(editPhotoURL, route => route.abort());
+  await editPhoto.click();
+  await dialog.getByRole('status').filter({ hasText: '照片无法加载' }).waitFor();
+  await dialog.getByRole('button', { name: '关闭', exact: true }).click();
+  await page.unroute(editPhotoURL);
+  assert.equal(await page.locator('[name=note]').inputValue(), '先保存的版本');
   await page.getByRole('button', { name: '保存记录', exact: true }).click();
   await page.waitForURL(origin.origin + record);
   assert.equal(await page.locator('.detail-grid time').first().getAttribute('datetime'), registeredTime);
@@ -229,10 +250,28 @@ try {
   assert(await page.getByText('每次最多 5 张', { exact: false }).first().isVisible());
   passed('two browser edit pages return 409; invalid upload preserves fields and explains re-selection');
   // A second real browser session must lose access after an administrator resets its password.
-  const oldContext = await browser.newContext({ baseURL: origin.origin });
+  const oldContext = await browser.newContext({ baseURL: origin.origin, isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
   const oldPage = await oldContext.newPage();
+  oldPage.on('pageerror', e => problems.push(e.message));
   await login(oldPage, user, user.changed);
   await oldPage.waitForURL(origin.origin + '/');
+  await oldPage.goto(record);
+  const detailPhoto = oldPage.locator('.detail-photos a').nth(1);
+  await detailPhoto.tap();
+  const detailDialog = oldPage.getByRole('dialog');
+  await oldPage.waitForFunction(() => document.querySelector('[data-photo-image] img')?.naturalWidth > 0);
+  assert.equal(await detailDialog.locator('img').getAttribute('src'), photoLinks[1]);
+  assert(await detailDialog.getByRole('button', { name: '下一张' }).isDisabled(), 'Stay in the waybill group');
+  await oldPage.screenshot({ path: path.join(output, 'detail-photo-preview-390.png') });
+  await detailDialog.getByRole('button', { name: '关闭', exact: true }).tap();
+  await detailDialog.waitFor({ state: 'hidden' });
+  assert.equal(oldPage.url(), origin.origin + record);
+  assert.equal(await detailPhoto.evaluate(el => document.activeElement === el), true);
+  assert.equal(oldContext.pages().length, 1);
+  await oldPage.addInitScript(() => { HTMLDialogElement.prototype.showModal = undefined; });
+  await oldPage.reload();
+  await checkPreviewPage(oldPage, detailPhoto, '返回记录详情');
+  passed('mobile touch: detail photo opens and closes in place; a WebView without dialog support has a return link');
   await logout(page);
   await login(page, admin, admin.changed);
   assert.equal((await page.goto(record + 'edit/')).status(), 403);
@@ -258,22 +297,24 @@ try {
   await login(np, user);
   await changePassword(np, user);
   const nojsRecord = await createRecord(np, nojsSuffix, ['orientation.jpg'], ['sample.heic', 'sample.tiff']);
-  const nojsPhoto = await np.locator('.detail-photos a').first().getAttribute('href');
-  await np.goto('/');
+  const nojsThumbnail = np.locator('.detail-photos a').first();
+  const nojsPhoto = await nojsThumbnail.getAttribute('data-photo-src');
+  await checkPreviewPage(np, nojsThumbnail, '返回记录详情');
+  await np.goto('/?q=' + nojsSuffix + '&page=1');
   const nojsRow = np.locator('.record-row').filter({ has: np.locator(`a[href="${nojsRecord}"]`) });
   assert.equal(await nojsRow.locator('details, summary').count(), 0);
-  const popupPromise = np.waitForEvent('popup');
-  await nojsRow.locator('[data-photo-preview]').first().click();
-  const popup = await popupPromise;
-  await popup.waitForLoadState();
-  assert(new URL(popup.url()).pathname.startsWith('/photos/'));
-  await popup.close();
-  assert.equal(new URL(np.url()).pathname, '/');
+  await checkPreviewPage(np, nojsRow.locator('[data-photo-preview]').first(), '返回列表');
+  assert.equal(nojs.pages().length, 1);
   const ownerCell = await nojsRow.locator('.cell-owner').boundingBox();
   await np.mouse.click(ownerCell.x + ownerCell.width / 2, ownerCell.y + ownerCell.height / 2);
   await np.waitForURL(origin.origin + nojsRecord);
   await np.goto(nojsRecord + 'edit/');
   await np.locator('[name=note]').fill('关闭 JavaScript 后编辑');
+  await np.locator('[name=parcel_uploads]').setInputFiles(path.join(values.uploads, 'transparent.png'));
+  await np.locator('[data-photo-preview]').first().click();
+  await np.locator('.edit-photo-preview:target').getByRole('link', { name: '关闭预览' }).click();
+  assert.equal(await np.locator('[name=note]').inputValue(), '关闭 JavaScript 后编辑');
+  assert.equal(await np.locator('[name=parcel_uploads]').evaluate(input => input.files[0].name), 'transparent.png');
   await np.getByRole('button', { name: '保存记录', exact: true }).click();
   await np.waitForURL(origin.origin + nojsRecord);
   await layout(np, 'nojs-detail', 375);

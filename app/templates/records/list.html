@@ -33,7 +33,9 @@
           {% for group in item.list_photo_groups %}{% if group.photos %}
           <div class="list-photo-group" data-photo-gallery>
             <span class="photo-group-label">{{ group.title }} · {{ group.photos|length }}</span>
-            <div class="list-thumbnails">{% for photo in group.photos %}<a href="{% url 'records:photo' photo.pk %}" class="photo-preview-link" data-photo-preview data-caption="尾号 {{ item.tracking_no }} · {{ group.title }} {{ forloop.counter }}/{{ group.photos|length }}" target="_blank" rel="noopener" aria-label="预览{{ group.title }} {{ forloop.counter }}/{{ group.photos|length }}，尾号 {{ item.tracking_no }}"><img src="{% url 'records:photo' photo.pk %}?size=thumb" alt="{{ group.title }} {{ forloop.counter }}" width="48" height="48" loading="lazy" decoding="async"></a>{% endfor %}</div>
+            <div class="list-thumbnails">
+              {% for photo in group.photos %}{% include 'includes/photo_thumbnail.html' with parcel=item from_list=True %}{% endfor %}
+            </div>
           </div>
           {% endif %}{% endfor %}
           {% if trash %}<span class="no-photos">已删除记录不显示照片</span>{% elif not item.list_photos %}<span class="no-photos">未添加照片</span>{% endif %}

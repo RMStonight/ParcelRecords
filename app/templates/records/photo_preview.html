@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ photo.get_kind_display }} · 快递记录{% endblock %}
+{% block content %}
+<div class="detail-layout">
+  <div class="page-heading">
+    <h1>{{ photo.get_kind_display }}</h1>
+    {% if request.GET.from_list == '1' %}
+      <a class="button button-secondary" href="{% url 'records:list' %}{% querystring from_list=None %}#photo-{{ photo.pk }}">返回列表</a>
+    {% else %}
+      <a class="button button-secondary" href="{% url 'records:detail' photo.parcel_id %}#photo-{{ photo.pk }}">返回记录详情</a>
+    {% endif %}
+  </div>
+  <div class="photo-dialog-image"><img src="{% url 'records:photo' photo.pk %}" alt="{{ photo.original_name }}"></div>
+</div>
+{% endblock %}

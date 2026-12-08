@@ -14,8 +14,16 @@
       {% if parcel.edited_at %}<div><dt>最新编辑时间</dt><dd><time datetime="{{ parcel.edited_at|date:'c' }}">{{ parcel.edited_at|date:'Y-m-d H:i:s' }}</time></dd></div>{% endif %}
       {% if parcel.note %}<div class="full-width"><dt>备注</dt><dd class="note">{{ parcel.note|linebreaksbr }}</dd></div>{% endif %}
     </dl>
-    {% for group in photo_groups %}{% if group.photos %}<section class="photo-section" aria-labelledby="{{ group.kind }}-title"><h2 id="{{ group.kind }}-title">{{ group.title }}</h2><div class="photo-grid detail-photos">{% for photo in group.photos %}<a href="{% url 'records:photo' photo.pk %}" target="_blank" rel="noopener" aria-label="打开{{ group.title }} {{ forloop.counter }}"><img src="{% url 'records:photo' photo.pk %}?size=thumb" alt="{{ photo.original_name }}" loading="lazy"></a>{% endfor %}</div></section>{% endif %}{% endfor %}
+    {% for group in photo_groups %}{% if group.photos %}
+      <section class="photo-section" aria-labelledby="{{ group.kind }}-title">
+        <h2 id="{{ group.kind }}-title">{{ group.title }}</h2>
+        <div class="photo-grid detail-photos" data-photo-gallery>
+          {% for photo in group.photos %}{% include 'includes/photo_thumbnail.html' %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}{% endfor %}
     <p class="record-meta">登记人：{{ parcel.owner }}</p>
   </section>
 </div>
+{% if not parcel.deleted_at %}{% include 'includes/photo_preview.html' %}{% endif %}
 {% endblock %}

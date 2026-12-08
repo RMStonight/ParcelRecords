@@ -195,10 +195,20 @@ def parcel_restore(request, pk):
     return redirect('records:detail', pk=parcel.pk)
 
 
+def _visible_photo(pk):
+    return get_object_or_404(Photo.objects.active(), pk=pk, parcel__deleted_at__isnull=True)
+
+
+@login_required
+@require_GET
+def photo_preview(request, pk):
+    return render(request, 'records/photo_preview.html', {'photo': _visible_photo(pk)})
+
+
 @login_required
 @require_GET
 def photo(request, pk):
-    item = get_object_or_404(Photo.objects.active().filter(parcel__deleted_at__isnull=True), pk=pk)
+    item = _visible_photo(pk)
     size = request.GET.get('size', 'full')
     if size not in {'full', 'thumb'}:
         raise Http404

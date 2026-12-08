@@ -3,7 +3,7 @@
 {% block content %}
 <div class="form-layout">
   <div class="page-heading"><h1>{% if parcel %}编辑记录{% else %}新增记录{% endif %}</h1><a class="quiet-link" href="{% if parcel %}{% url 'records:detail' parcel.pk %}{% else %}{% url 'records:list' %}{% endif %}">返回</a></div>
-  <form method="post" enctype="multipart/form-data" class="panel record-form">
+  <form method="post" action="{% if parcel %}{% url 'records:edit' parcel.pk %}{% else %}{% url 'records:create' %}{% endif %}" enctype="multipart/form-data" class="panel record-form">
     {% csrf_token %}{% include 'includes/form_errors.html' %}
     {% if conflict %}<p><a href="{% url 'records:detail' parcel.pk %}" target="_blank" rel="noopener">在新窗口查看最新记录</a></p>{% endif %}
     <div class="form-grid">
@@ -15,7 +15,22 @@
     {% for group in photo_groups %}
     <section class="photo-section" aria-labelledby="{{ group.kind }}-title">
       <h2 id="{{ group.kind }}-title">{{ group.title }}</h2>
-      {% if group.photos %}<div class="photo-grid">{% for photo in group.photos %}{% with photo_key=photo.pk|stringformat:'s' %}<div class="photo-item"><a href="{% url 'records:photo' photo.pk %}" target="_blank" rel="noopener"><img src="{% url 'records:photo' photo.pk %}?size=thumb" alt="{{ photo.original_name }}" loading="lazy"></a><label class="check-label"><input type="checkbox" name="remove_photo_ids" value="{{ photo.pk }}" {% if photo_key in form.remove_photo_ids.value %}checked{% endif %}> 移除{{ group.title }} {{ forloop.counter }}</label></div>{% endwith %}{% endfor %}</div>{% endif %}
+      {% if group.photos %}
+        <div class="photo-grid" data-photo-gallery>
+          {% for photo in group.photos %}
+            <div class="photo-item">
+              {% include 'includes/photo_thumbnail.html' with editing=True %}
+              <label class="check-label"><input type="checkbox" name="remove_photo_ids" value="{{ photo.pk }}" {% if photo.pk|stringformat:'s' in form.remove_photo_ids.value %}checked{% endif %}> 移除{{ group.title }} {{ forloop.counter }}</label>
+            </div>
+          {% endfor %}
+        </div>
+        {% for photo in group.photos %}
+          <section class="edit-photo-preview" id="preview-{{ photo.pk }}" tabindex="-1" aria-label="{{ group.title }} {{ forloop.counter }}">
+            <a class="button button-secondary" href="#photo-{{ photo.pk }}">关闭预览</a>
+            <div class="photo-dialog-image"><img src="{% url 'records:photo' photo.pk %}" alt="{{ photo.original_name }}" loading="lazy"></div>
+          </section>
+        {% endfor %}
+      {% endif %}
       {% include 'includes/field.html' with field=group.field %}
       <div class="upload-preview photo-grid" data-upload-preview="{{ group.field.id_for_label }}" aria-live="polite"></div>
     </section>
@@ -23,4 +38,5 @@
     <div class="form-actions"><button class="button" type="submit">保存记录</button><a class="button button-secondary" href="{% if parcel %}{% url 'records:detail' parcel.pk %}{% else %}{% url 'records:list' %}{% endif %}">取消</a></div>
   </form>
 </div>
+{% if parcel %}{% include 'includes/photo_preview.html' %}{% endif %}
 {% endblock %}
